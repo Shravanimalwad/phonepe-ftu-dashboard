@@ -1,12 +1,9 @@
 import React,{useMemo,useState} from 'react';
 import{createRoot}from'react-dom/client';
-import{LayoutDashboard,Filter,RotateCcw,Download,Search,ChevronDown,ArrowUpRight,Users,Target,Smartphone,MapPin,ShieldCheck,Activity,CalendarDays,Share2,Trophy,Layers,TrendingUp,CheckCircle2,Clock3,Menu,X,ExternalLink}from'lucide-react';
+import{Filter,RotateCcw,Download,Search,ChevronDown,ArrowUpRight,Users,Target,Smartphone,MapPin,ShieldCheck,Activity,CalendarDays,Share2,Trophy,Layers,TrendingUp,CheckCircle2,Clock3,ExternalLink}from'lucide-react';
 import'./style.css';
 
 const PURPLE='#5F259F';
-const sections=[
- ['overview','FTU Campaign Overview',LayoutDashboard],['drr','DRR & Target Tracking',Target],['split','Affiliate vs OEM Performance',Layers],['funnel','FTU Conversion Funnel',TrendingUp],['profiles','T5 Acquired User Profiles',Users],['sources','Source-wise Daily Performance',Activity],['fraud','Fraud & Validation Analysis',ShieldCheck],['oem','OEM-wise Performance',Smartphone],['geo','Geo-wise Performance',MapPin],['cti','CTI & Conversion Analysis',ArrowUpRight],['retention','User Retention Analysis',CalendarDays],['gallery','OEM Placement Gallery',Smartphone],['social','Social Share of Voice',Share2],['brand','Brand Share of Voice',Trophy]
-];
 const sources=['Google Search','Meta Ads','Partner Network','Organic','Referral'];
 const oems=['Samsung','Xiaomi','Vivo','OPPO','Realme','Others'];
 const profiles=['High-value','Core & Loyal','Emerging','Developing','At Risk'];
@@ -16,10 +13,9 @@ function Logo(){return <div className="brand-lockup"><svg viewBox="0 0 24 24" ar
 function App(){
  const[date,setDate]=useState('All dates'),[inventory,setInventory]=useState('All inventory'),[media,setMedia]=useState('All sources'),[oem,setOem]=useState('All OEMs'),[geo,setGeo]=useState('All regions'),[profile,setProfile]=useState('All profiles'),[cohort,setCohort]=useState('All cohorts');
  const[socialDate,setSocialDate]=useState('All dates'),[platform,setPlatform]=useState('All platforms'),[competitor,setCompetitor]=useState('All competitors'),[channel,setChannel]=useState('All channels');
- const[query,setQuery]=useState({}),[active,setActive]=useState('overview'),[mobileOpen,setMobileOpen]=useState(false);
+ const[query,setQuery]=useState({});
  const reset=()=>{setDate('All dates');setInventory('All inventory');setMedia('All sources');setOem('All OEMs');setGeo('All regions');setProfile('All profiles');setCohort('All cohorts')};
  const activeCount=[date!=='All dates',inventory!=='All inventory',media!=='All sources',oem!=='All OEMs',geo!=='All regions',profile!=='All profiles',cohort!=='All cohorts'].filter(Boolean).length;
- const go=id=>{setActive(id);setMobileOpen(false);document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})};
  const csv=(name,headers,rows)=>{const data=[headers,...rows].map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=name+'.csv';a.click();URL.revokeObjectURL(a.href)};
  const exportTable=(name,headers,rows)=>()=>csv(name,headers,rows);
  const searchFor=(id)=>({value:query[id]||'',onChange:v=>setQuery(p=>({...p,[id]:v}))});
